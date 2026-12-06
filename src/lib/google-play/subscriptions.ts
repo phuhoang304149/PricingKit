@@ -41,7 +41,7 @@ export async function listSubscriptions(
   let pageToken: string | undefined;
 
   do {
-    const response = await googlePlayFetch<SubscriptionListResponse>(
+    const response = await googlePlayFetch<SubscriptionListResponse | undefined>(
       credentials,
       `/androidpublisher/v3/applications/${encodeURIComponent(packageName)}/subscriptions`,
       {
@@ -52,11 +52,11 @@ export async function listSubscriptions(
       }
     );
 
-    if (response.subscriptions) {
+    if (response?.subscriptions) {
       subscriptions.push(...response.subscriptions);
     }
 
-    pageToken = response.nextPageToken ?? undefined;
+    pageToken = response?.nextPageToken ?? undefined;
   } while (pageToken);
 
   return subscriptions;
